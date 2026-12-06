@@ -67,6 +67,36 @@ func problem1(_ buttons: [Button]) -> Int {
     return result.reduce(0, +)
 }
 
+func recur2(_ number: Int, _ buttons: [Button], _ result: inout Set<Int>) {
+    if result.contains(number) || number > 9999 {
+        return
+    }
+    result.insert(number)
+
+    for button in buttons {
+        switch button {
+        case .ord(let n):
+            recur2(number * 10 + n, buttons, &result)
+        case.multiply(let n):
+            recur2(number * n, buttons, &result)
+        case.divide(let n):
+            recur2(number / n, buttons, &result)
+        case .replace(let from, let to):
+            recur2(Int(String(number).replacing(from, with: to))!, buttons, &result)
+        case .oct:
+            recur2(Int(String(number, radix: 8))!, buttons, &result)
+        case .bksp:
+            recur2(number / 10, buttons, &result)
+        }
+    }
+}
+
+func problem2(_ buttons: [Button]) -> Int {
+    var result = Set<Int>()
+    recur2(0, buttons, &result)
+    return result.reduce(0, +)
+}
+
 func main() {
     let args = CommandLine.arguments
     guard args.count > 1 else {
@@ -76,6 +106,7 @@ func main() {
 
     let buttons = parse(readFile(args[1]))
     print(problem1(buttons))
+    print(problem2(buttons))
 }
 
 main()
