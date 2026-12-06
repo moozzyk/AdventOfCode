@@ -28,6 +28,10 @@ func problem1(_ lines: [String]) -> Int {
     return lines.map{ minCost(Array($0))! }.reduce(0, +)
 }
 
+func problem2(_ lines: [String]) -> Int {
+    return minCost(Array(lines.joined()))!
+}
+
 func main() {
     let args = CommandLine.arguments
     guard args.count > 1 else {
@@ -37,6 +41,7 @@ func main() {
 
     let lines = readLines(args[1])
     print(problem1(lines))
+    print(problem2(lines))
 }
 
 main()
