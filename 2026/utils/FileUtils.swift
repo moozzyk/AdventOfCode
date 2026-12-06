@@ -8,10 +8,10 @@ func readFile(_ path: String) -> String {
     return contents
 }
 
-func readInput(_ path: String) -> [String] {
+func readLines(_ path: String) -> [String] {
     return readFile(path).split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
 }
 
 func readGrid(_ path: String) -> [[Character]] {
-    readInput(path).map {Array($0)}
+    readLines(path).map {Array($0)}
 }

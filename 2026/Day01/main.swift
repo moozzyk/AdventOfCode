@@ -23,7 +23,7 @@ func main() {
         exit(1)
     }
 
-    let lines = readInput(args[1]).map{ Int($0)!}
+    let lines = readLines(args[1]).map{ Int($0)!}
     print(problem1(lines))
     print(problem2(lines))
 }
